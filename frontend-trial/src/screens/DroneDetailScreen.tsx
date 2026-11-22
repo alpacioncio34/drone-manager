@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import type { RootStackScreenProps } from '../navigation/types';
 
 type ArrowProps = {
@@ -28,10 +29,10 @@ export default function DroneDetailScreen({ route }: RootStackScreenProps<'Dron'
   const handleUp = () => {};
 
   return (
-    <View style={styles.container}>
+    <Animated.View entering={FadeIn.duration(300)} style={styles.container}>
       <Text style={styles.title}>Dron {id}</Text>
 
-      <View style={styles.controls}>
+      <Animated.View entering={FadeInDown.delay(100).duration(350)} style={styles.controls}>
         <View style={styles.pad}>
           <Arrow label="▲" onPress={handleForward} />
           <View style={styles.row}>
@@ -46,8 +47,8 @@ export default function DroneDetailScreen({ route }: RootStackScreenProps<'Dron'
           <Arrow label="▲" onPress={handleUp} />
           <Arrow label="▼" onPress={handleDown} />
         </View>
-      </View>
-    </View>
+      </Animated.View>
+    </Animated.View>
   );
 }
 
@@ -67,7 +68,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#20252b',
     borderRadius: 24,
   },
-  arrowPressed: { backgroundColor: '#2e353d' },
+  arrowPressed: { backgroundColor: '#2e353d', transform: [{ scale: 0.94 }] },
   arrowText: { color: '#fff', fontSize: 28 },
   controls: {
     flexDirection: 'row',
