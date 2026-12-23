@@ -9,10 +9,10 @@ Las listas A–D son del proyecto actual. Las listas E y F son **ideas**: no hay
 - [ ] **ADR-010:** fijar la versión. Copter-4.7.0 es la estable y el tag está en el checkout local; mirar si ya hay 4.7.x.
 - [ ] **ADR-013:** aceptar o descartar `emergency_stop`.
 - [ ] **`hold`:** velocidad cero en GUIDED o modo BRAKE, tras probarlo en SITL ([V-03](revision-2026-11-15.md#v-03)).
-- [ ] **`move`:** dejarlo por dirección o pasarlo a vector ([propuesta](viabilidad-arquitectura-y-protocolos.md#una-simplificación-a-valorar-move-como-vector)).
+- [ ] **`move`:** Fase 0: dejarlo por dirección o pasarlo a vector ([propuesta](viabilidad-arquitectura-y-protocolos.md#una-simplificación-a-valorar-move-como-vector)).
 - [ ] **Un operador o varios** por dron.
 - [ ] **`DroneType`:** mantenerlo o cambiarlo por tipo de vehículo.
-- [ ] **`takeoff`:** si arma por sí mismo cuando hace falta (D-08).
+- [X] **`takeoff`:** Elegido armar por si mismo en caso de que falle por no estar armado
 - [ ] **Conexión del dron en el campo:** punto de acceso del móvil o módem 4G ([V-01](revision-2026-11-15.md#v-01)).
 - [ ] **Emisora de radio** en la lista de hardware ([V-02](revision-2026-11-15.md#v-02)).
 
@@ -29,6 +29,7 @@ No he tocado los documentos de diseño. Cuando decidas, se actualizan.
 - [ ] D-07: reenviar el motivo de ArduPilot en `detail`.
 - [ ] D-09: RNF1 con una cifra por escenario.
 - [ ] D-10: dependencias con versión fijada.
+- [ ] D-11: Cambiar precondición de takeoff en el catálogo a "en tierra, armado o no".
 - [ ] README: marcar "monorepo con git" como hecho en la fase 0.
 - [ ] Borrar `Piloto/frontend-trial/frontend-trial` y poner al día `explanation.md`.
 
@@ -44,6 +45,7 @@ Antes de escribir el servicio de a bordo:
 - [ ] Heartbeat a la controladora ligado a la salud del bucle, con identificador de sistema propio ([V-06](revision-2026-11-15.md#v-06)).
 - [ ] El núcleo del servicio no conoce el transporte (regla 1 del modo directo).
 - [ ] Enviar la consigna en cuanto cambia, además de a 5 Hz.
+- [ ] Refactorizar los scripts de prueba en una clase Drone, de forma que el servicio a bordo solo llame a sus métodos.
 
 Antes de cerrar el backend:
 
