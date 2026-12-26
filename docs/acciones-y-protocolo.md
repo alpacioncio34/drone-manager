@@ -20,7 +20,7 @@ Cada acción define sus parámetros, sus **precondiciones** (que el servicio de 
 |---|---|---|---|---|
 | `arm` | — | En tierra y desarmado | La controladora informa de motores armados | 10 s |
 | `disarm` | — | En tierra | Motores desarmados | 5 s |
-| `takeoff` | `altitude_m` | Armado y en tierra; `0 < altitude_m ≤` altura máxima | Altura ≥ 95 % del objetivo | Proporcional a la altura |
+| `takeoff` | `altitude_m` | Armado (o no) y en tierra; `0 < altitude_m ≤` altura máxima | Altura ≥ 95 % del objetivo | Proporcional a la altura |
 | `goto` | `lat`, `lon`, `altitude_m` | En vuelo; destino dentro de la geovalla | A menos de 2 m del destino | Proporcional a la distancia |
 | `set_speed` | `speed_m_s` | En vuelo; `0 < speed_m_s ≤` velocidad máxima | La controladora confirma | 3 s |
 | `hold` | — | En vuelo | Velocidad ≈ 0 | 5 s |

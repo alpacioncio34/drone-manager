@@ -29,7 +29,7 @@ No he tocado los documentos de diseño. Cuando decidas, se actualizan.
 - [ ] D-07: reenviar el motivo de ArduPilot en `detail`.
 - [ ] D-09: RNF1 con una cifra por escenario.
 - [ ] D-10: dependencias con versión fijada.
-- [ ] D-11: Cambiar precondición de takeoff en el catálogo a "en tierra, armado o no".
+- [X] D-11: Cambiar precondición de takeoff en el catálogo a "en tierra, armado o no".
 - [ ] README: marcar "monorepo con git" como hecho en la fase 0.
 - [ ] Borrar `Piloto/frontend-trial/frontend-trial` y poner al día `explanation.md`.
 
