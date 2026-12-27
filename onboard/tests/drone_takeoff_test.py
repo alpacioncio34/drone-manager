@@ -24,9 +24,11 @@ if __name__ == "__main__":
 
     sleep(5)  # Wait for a few seconds to ensure the drone has taken off
 
-    # TODO: Check the coordinates, this point is in the middle of the South Atlantic. Perhaps the latitude is 42.2027
-    #drone.go_to_local(10, 20, -10)  # Example coordinates and altitude
-    drone.go_to(-42.2027, 3.4159)
+    drone.go_to_local(10, 20, -10)  # Example coordinates and altitude
+
+    sleep(10)
+
+    drone.stop_command()
 
     #drone.set_speed(10)  # Set speed to 10 m/s
     #drone.follow_gps()  # Follow the path defined in gps_data.txt

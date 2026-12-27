@@ -36,10 +36,10 @@ cd ~/Piloto/drone-manager
 
 ### 1. Seguridad: antes de un vuelo real
 
-- [ ] **Coordenadas de `drone_takeoff_test.py`:** apuntan al Atlántico Sur. Probablemente la latitud es 42.2027, sin el signo menos.
-- [ ] **`stop_command()`:** cambia a LOITER y, sin emisora, el dron desciende (V-03). En SITL pasó de 20 m al suelo en unos 15 s simulados.
-- [ ] **`go_to()`:** hacer obligatoria la altitud. Sin ella va a 10 m; en SITL bajó de 20 a 10 m.
-- [ ] **Botón Land:** elegir entre LAND y RTL. Hoy hace RTL, que primero vuelve al punto de despegue.
+- [X] **Coordenadas de `drone_takeoff_test.py`:** apuntan al Atlántico Sur. Probablemente la latitud es 42.2027, sin el signo menos.
+- [X] **`stop_command()`:** cambia a LOITER y, sin emisora, el dron desciende (V-03). En SITL pasó de 20 m al suelo en unos 15 s simulados.
+- [X] **`go_to()`:** hacer obligatoria la altitud. Sin ella va a 10 m; en SITL bajó de 20 a 10 m.
+- [X] **Botón Land:** elegir entre LAND y RTL. Hoy hace RTL, que primero vuelve al punto de despegue.
 - [ ] **Desconexión del ESP32 con un botón pulsado:** nadie manda parar. Solo actúa el límite de 3 s de ArduPilot (`GUID_TIMEOUT`).
 - [ ] **Velocidades manuales:** son 5 m/s; ADR-012 fija 1 m/s, y 0,5 m/s en vertical.
 - [ ] **Velocidad de giro:** se piden 5 rad/s (286 °/s); en SITL llegó a 70 °/s. Comprobar si se querían grados.

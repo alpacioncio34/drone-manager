@@ -140,8 +140,8 @@ class ManualControl:
         drone.takeoff_wrapper(height)
 
     def land(self):
-        # TODO: Choose between RTL and LAND. The button says Land, but RTL flies back to the launch point first
-        self.drone.change_mode('RTL')
+        # RTL goes before to the place of take off
+        self.drone.change_mode('LAND')
 
 
 if __name__ == "__main__":

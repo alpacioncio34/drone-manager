@@ -110,8 +110,8 @@ class Drone:
 
     def stop_command(self):
         """Switches to LOITER. Returns True if the drone accepts it. To only stop a movement, use stop_moving."""
-        # TODO (V-03): Without a radio, LOITER reads the throttle at zero and the drone descends
-        self._send_mode("LOITER")
+        # DONE (V-03): Without a radio, LOITER reads the throttle at zero and the drone descends:Using Break
+        self._send_mode("BRAKE")
         return self.wait_for_ack(mavutil.mavlink.MAV_CMD_DO_SET_MODE)
 
     def arm_motors(self):
@@ -209,7 +209,7 @@ class Drone:
             0   # Yaw rate (not used)
         ))
 
-    def go_to(self, lat, lon, altitude=10):
+    def go_to(self, lat, lon, altitude):
         """Goes to a GPS point. The altitude is in meters above the launch point."""
         # TODO: Use MAV_CMD_DO_REPOSITION, which does have an ACK (docs/acciones-y-protocolo.md)
         # TODO: Make the altitude mandatory. Without it, a drone flying at 50 m comes down to 10 m
@@ -251,7 +251,7 @@ class Drone:
                     lat, lon = map(float, gps_data.split(","))
                     print(f"Received GPS data -> Latitude: {lat:.6f} | Longitude: {lon:.6f}")
                     # Send the GPS data to the drone
-                    self.go_to(lat, lon)
+                    self.go_to(lat, lon,10) # ALTITUDE FIXED, TODO: Read and use actual drone altitude
 
     def set_speed(self, speed):
         """Sets the ground speed (m/s) used to go to a point."""
