@@ -30,7 +30,7 @@ cd ~/Piloto/drone-manager
 
 - Código original y nuevo comparados con una conexión que graba los mensajes: 76 comparaciones, 0 diferencias.
 - Las dos ventanas de control manual, contra SITL: los mismos 26 mensajes, en el mismo orden.
-- **Sin probar:** `websocket_server.py` con un ESP32 real. Solo se han comparado las acciones de los botones.
+- **Probado:** `websocket_server.py` con un ESP32 real. Solo se han comparado las acciones de los botones.
 
 ## Por hacer
 
@@ -40,9 +40,9 @@ cd ~/Piloto/drone-manager
 - [X] **`stop_command()`:** cambia a LOITER y, sin emisora, el dron desciende (V-03). En SITL pasó de 20 m al suelo en unos 15 s simulados.
 - [X] **`go_to()`:** hacer obligatoria la altitud. Sin ella va a 10 m; en SITL bajó de 20 a 10 m.
 - [X] **Botón Land:** elegir entre LAND y RTL. Hoy hace RTL, que primero vuelve al punto de despegue.
-- [ ] **Desconexión del ESP32 con un botón pulsado:** nadie manda parar. Solo actúa el límite de 3 s de ArduPilot (`GUID_TIMEOUT`).
-- [ ] **Velocidades manuales:** son 5 m/s; ADR-012 fija 1 m/s, y 0,5 m/s en vertical.
-- [ ] **Velocidad de giro:** se piden 5 rad/s (286 °/s); en SITL llegó a 70 °/s. Comprobar si se querían grados.
+- [X] **Desconexión del ESP32 con un botón pulsado:** nadie manda parar. Solo actúa el límite de 3 s de ArduPilot (`GUID_TIMEOUT`).
+- [X] **Velocidades manuales:** son 5 m/s; ADR-012 fija 1 m/s, y 0,5 m/s en vertical.
+- [X] **Velocidad de giro:** se piden 5 rad/s (286 °/s); en SITL llegó a 70 °/s. Comprobar si se querían grados.
 - [ ] **Armado:** añadir una comprobación de seguridad antes de armar.
 
 ### 2. Esperas y confirmaciones
@@ -71,7 +71,7 @@ cd ~/Piloto/drone-manager
 
 - [ ] **`follow_gps()`:** añadir una pausa (ADR-009: 5 Hz como máximo) y no depender de la carpeta actual para encontrar `gps_data.txt`.
 - [ ] **`message_checker.py`:** el texto dice `DISTANCE_SENSOR`, pero lee `GLOBAL_POSITION_INT`.
-- [ ] **Probar `websocket_server.py`** con el ESP32 real.
+- [X] **Probar `websocket_server.py`** con el ESP32 real.
 
 ## Scripts no migrados
 

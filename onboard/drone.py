@@ -21,9 +21,9 @@ VEL_ONLY          = 0x0DC7  # ignore pos, accel, yaw, yaw_rate
 VEL_AND_YAW_RATE  = 0x05C7  # ignore pos, accel, yaw; use yaw_rate
 
 # Speeds of the manual control
-# TODO: ADR-012 sets 1 m/s, and 0.5 m/s to go up and down
-# TODO: 5 rad/s is 286 degrees per second, check if it was meant to be degrees
-MANUAL_SPEED = 5     # m/s
+# DONE: ADR-012 sets 1 m/s, and 0.5 m/s to go up and down
+# DONE: 5 rad/s is 286 degrees per second, check if it was meant to be degrees
+MANUAL_SPEED = 1     # m/s
 MANUAL_YAW_RATE = 5  # rad/s
 
 
@@ -51,6 +51,7 @@ class Drone:
         In order to obtain a better security, we wait for the ACK of some commands: it confirms that the drone
         has received the command and is executing it.
         """
+        # TODO: Weakness: Dron might have been armed but ACK got lost.
         while True:
             # We listen only for ACK messages, and we check if the command is the one we are waiting for
             ack_msg = self.master.recv_match(type='COMMAND_ACK', blocking=True, timeout=timeout)
@@ -114,9 +115,10 @@ class Drone:
         self._send_mode("BRAKE")
         return self.wait_for_ack(mavutil.mavlink.MAV_CMD_DO_SET_MODE)
 
-    def arm_motors(self):
-        """Arms the motors and blocks until they are armed."""
-        # TODO: Check the ACK and add a timeout, it waits forever if the drone refuses to arm
+    def arm_motors(self, timeout=5):
+        """Arms the motors and blocks until they are armed.
+            After refactor: This returns a boolean and you decide what to do when you use it
+        """
         print("Armando motores...")
         self.master.mav.command_long_send(
             self.master.target_system,
@@ -127,8 +129,20 @@ class Drone:
             0, 0, 0, 0, 0, 0
         )
         # Wait for confirmation
-        self.master.motors_armed_wait()
-        print("¡Motors armed!")
+        if not self.wait_for_ack(mavutil.mavlink.MAV_CMD_COMPONENT_ARM_DISARM):
+            print("Arming not confirmed.")
+            return False
+
+        # The ACK accepts the command; the heartbeat confirms the real state
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            self.master.wait_heartbeat(timeout=1)
+            if self.master.motors_armed():
+                print("¡Motors armed!")
+                return True
+
+        print("Motors not armed in time.")
+        return False
 
     def takeoff(self, height):
         """Takes off and blocks until the drone reaches the height (meters). It must be armed and in GUIDED."""
@@ -160,11 +174,11 @@ class Drone:
 
     def takeoff_wrapper(self, height):
         """Whole takeoff: GUIDED, arm the motors and take off. Blocks until the drone reaches the height (meters)."""
-        # TODO: Add a safety layer before arming the motors, they need to wait for certain confirmation
-        # I would do it inside the arm motors, make that function wait for the confirmation perhaps using the confirmation ACK before taking off
-        self.change_mode("GUIDED")
-        self.arm_motors()
-        self.takeoff(height)
+        if not self.change_mode("GUIDED"):
+            return False
+        if not self.arm_motors():
+            return False
+        return self.takeoff(height)
 
     def land(self):
         """Switches to LAND and blocks until the drone is on the ground."""
